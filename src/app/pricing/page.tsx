@@ -14,9 +14,9 @@ import { CUSTOM_PLANS } from "@/lib/content/pricing";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Pricing",
+  title: "HRMS & Payroll Software Pricing India | AskMiraa",
   description:
-    "AskMiraa plans: Free for up to 20 employees, and Core, Premium and Ultimate from ₹4,999 a month for up to 50 employees, with a low price for each additional employee.",
+    "See AskMiraa pricing for HRMS and payroll software in India. Turn on only the modules you need and scale as your team grows. Book a demo.",
   path: "/pricing",
 });
 

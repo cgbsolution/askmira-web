@@ -11,9 +11,9 @@ import { faqGroups } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Security and privacy",
+  title: "HR Data Security & DPDP Compliance | AskMiraa",
   description:
-    "How AskMiraa protects HR and payroll data: workspace isolation, an insert-only audit log, SSO and two-step sign-in, encrypted sensitive fields, DPDP tools and AI governance.",
+    "How AskMiraa protects HR data: workspace isolation, an uneditable audit log, SSO and two-step sign-in, encrypted PAN fields and DPDP consent tools.",
   path: "/security",
 });
 

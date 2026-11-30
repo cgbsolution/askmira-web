@@ -17,6 +17,7 @@ export type Solution = {
   outcomes: { eyebrow: string; title: string; body: string; points: string[]; feature: string; mockup: MockupKey }[];
   month: { title: string; body: string }[];
   features: string[];
+  seoTitle: string;
   seoDescription: string;
 };
 
@@ -71,8 +72,9 @@ export const solutions: Solution[] = [
       { title: "Any day", body: "Run a headcount or attrition report in a click instead of a day of spreadsheets." },
     ],
     features: ["employee-management", "attendance-leave", "self-service", "workflows", "documents", "analytics"],
+    seoTitle: "HRMS Software for HR Teams | AskMiraa",
     seoDescription:
-      "How AskMiraa helps HR teams: one employee record, attendance settled before payroll, self-service answers and approvals that route themselves.",
+      "AskMiraa gives HR teams one employee record for hiring, attendance, payroll and performance, so work stops moving by spreadsheet and email.",
   },
   {
     slug: "employees",
@@ -124,8 +126,9 @@ export const solutions: Solution[] = [
       { title: "Tax season", body: "Declare investments and upload proofs where your payslip lives." },
     ],
     features: ["self-service", "attendance-leave", "payroll", "engagement", "documents", "expenses"],
+    seoTitle: "Employee Self-Service App for Staff | AskMiraa",
     seoDescription:
-      "How AskMiraa helps employees: punch in, leave, payslips, tax declarations, documents and recognition from any phone.",
+      "A simple self-service app for payslips, leave, attendance, documents and requests. Employees help themselves, on any screen.",
   },
   {
     slug: "managers",
@@ -177,8 +180,9 @@ export const solutions: Solution[] = [
       { title: "Review season", body: "Write reviews from a year of goals and feedback, not from memory." },
     ],
     features: ["workflows", "attendance-leave", "performance", "recruitment-onboarding", "analytics", "engagement"],
+    seoTitle: "HR Tools for People Managers | AskMiraa",
     seoDescription:
-      "How AskMiraa helps managers: one approvals inbox with email approvals, team attendance, goals, one-on-ones and reviews.",
+      "Approve leave and requests, see your team's week and track goals in one place. HR tools designed for people managers.",
   },
   {
     slug: "finance-payroll",
@@ -230,8 +234,9 @@ export const solutions: Solution[] = [
       { title: "After", body: "ECR, ESI, PT and TDS challans; the journal posted to your books." },
     ],
     features: ["payroll", "attendance-leave", "expenses", "analytics", "access-control", "workflows"],
+    seoTitle: "Payroll Software for Finance Teams | AskMiraa",
     seoDescription:
-      "How AskMiraa helps finance and payroll teams: payroll on locked attendance, statutory files, bank files and Tally/Zoho journals.",
+      "Statutory payroll with PF, ESI, PT, LWF and TDS, bank files and exports to Tally and Zoho Books. Built for finance teams.",
   },
   {
     slug: "growing-businesses",
@@ -283,8 +288,9 @@ export const solutions: Solution[] = [
       { title: "Later", body: "Hiring, performance and culture switched on as the team grows." },
     ],
     features: ["employee-management", "payroll", "attendance-leave", "self-service", "recruitment-onboarding", "documents"],
+    seoTitle: "HRMS for Growing Businesses & SMEs | AskMiraa",
     seoDescription:
-      "AskMiraa for growing Indian businesses: Excel import, statutory payroll from month one, and modules switched on as you grow.",
+      "Start with the module that hurts most and add more as you grow. HRMS and payroll for growing Indian businesses without the complexity.",
   },
   {
     slug: "enterprise",
@@ -336,8 +342,9 @@ export const solutions: Solution[] = [
       { title: "Run", body: "API and webhooks feeding finance and IT systems as people change." },
     ],
     features: ["access-control", "employee-management", "payroll", "workflows", "analytics", "documents"],
+    seoTitle: "Enterprise HRMS with SSO & SCIM | AskMiraa",
     seoDescription:
-      "AskMiraa for enterprises: multiple legal entities, SSO and SCIM, IP allowlists, insert-only audit log, API and webhooks.",
+      "Enterprise HRMS with SSO, SCIM provisioning, IP allowlists, role-based access and a full audit log for large Indian organisations.",
   },
 ];
 

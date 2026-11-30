@@ -73,9 +73,9 @@ export const features: Feature[] = [
       { q: "Where are sensitive fields like PAN kept?", a: "In the database, encrypted at rest, and shown only to roles that are allowed to see them." },
     ],
     related: ["recruitment-onboarding", "documents", "access-control"],
-    seoTitle: "Employee information management",
+    seoTitle: "Employee Management Software India | AskMiraa",
     seoDescription:
-      "One employee record for personal, job, pay, bank and statutory details, with approvals, history, an org chart and Excel import.",
+      "One trusted record for every employee, from offer to exit. Profiles, directory search and history in AskMiraa employee management software.",
   },
   {
     slug: "recruitment-onboarding",
@@ -133,9 +133,9 @@ export const features: Feature[] = [
       { q: "Can we post to LinkedIn and Naukri?", a: "Yes. Connect your LinkedIn, Naukri or Indeed account under Hiring → Job boards, and publish each opening from its requisition. A posting the board refuses stays visible with the board's own reason." },
     ],
     related: ["employee-management", "documents", "workflows"],
-    seoTitle: "Recruitment and onboarding",
+    seoTitle: "Recruitment & Onboarding Software India | AskMiraa",
     seoDescription:
-      "Requisitions, a careers site, candidate pipeline, interview scheduling, offers and onboarding checklists in one flow.",
+      "Manage requisitions, candidates, interviews and offers, then onboard joiners with their details already captured. No more email chains.",
   },
   {
     slug: "attendance-leave",
@@ -205,9 +205,9 @@ export const features: Feature[] = [
       { q: "What stops someone changing attendance after payroll has run?", a: "The period lock. Once HR locks a month, no recompute or regularisation can change it until it is unlocked, and both actions are recorded." },
     ],
     related: ["payroll", "self-service", "workflows"],
-    seoTitle: "Attendance and leave management",
+    seoTitle: "Attendance & Leave Management Software | AskMiraa",
     seoDescription:
-      "Web, phone and biometric punch with geofencing, shifts, overtime, timesheets, leave policies and a monthly payroll lock.",
+      "Geofenced punches, shifts and leave policies that feed payroll directly. Biometric support, approvals and monthly lock in AskMiraa.",
   },
   {
     slug: "payroll",
@@ -277,9 +277,9 @@ export const features: Feature[] = [
       { q: "Do you post payroll to our accounting software?", a: "Yes. Map each payslip line to a ledger once, and AskMiraa exports the journal for Tally or Zoho Books. An export with an unmapped line is refused rather than guessed." },
     ],
     related: ["attendance-leave", "expenses", "analytics"],
-    seoTitle: "Payroll software with Indian statutory compliance",
+    seoTitle: "Payroll Software India: PF, ESI, PT, TDS | AskMiraa",
     seoDescription:
-      "Payroll on locked attendance with PF ECR, ESI, PT, LWF, TDS, 24Q, Form 16, bank files for major Indian banks and Tally/Zoho journals.",
+      "Run Indian payroll with PF, ESI, PT, LWF and TDS built in. Go from locked attendance to approval with statutory totals and exceptions in one flow.",
   },
   {
     slug: "performance",
@@ -335,9 +335,9 @@ export const features: Feature[] = [
       { q: "How does calibration work?", a: "Managers see ratings across their teams together and adjust before the cycle closes, so ratings mean the same thing in every team." },
     ],
     related: ["engagement", "analytics", "employee-management"],
-    seoTitle: "Performance management",
+    seoTitle: "Performance Management Software | AskMiraa",
     seoDescription:
-      "Goals, one-on-ones, feedback, review cycles, calibration, increments, promotions and learning in one place.",
+      "Set goals, run reviews and track growth on one honest record. Approved increments and promotions update the salary master automatically.",
   },
   {
     slug: "self-service",
@@ -405,9 +405,9 @@ export const features: Feature[] = [
       { q: "Can employees see each other's pay?", a: "No. Employees see their own pay and documents. What managers and HR can see is controlled by role." },
     ],
     related: ["attendance-leave", "payroll", "workflows"],
-    seoTitle: "Employee self-service portal",
+    seoTitle: "Employee Self-Service Portal (ESS) | AskMiraa",
     seoDescription:
-      "Payslips, tax declarations, leave, attendance and policy answers for every employee, on any screen.",
+      "Let employees view payslips, apply for leave, update details and raise requests on any screen with AskMiraa's employee self-service portal.",
   },
   {
     slug: "expenses",
@@ -462,9 +462,9 @@ export const features: Feature[] = [
       { q: "We already use Expense Genie. Do we have to switch?", a: "No. Connect Expense Genie and its claims, approvals and totals appear inside AskMiraa." },
     ],
     related: ["payroll", "workflows", "analytics"],
-    seoTitle: "Expense and travel management",
+    seoTitle: "Expense & Travel Management Software | AskMiraa",
     seoDescription:
-      "Expense claims with receipts and policy checks, travel advances, approvals, GST credits and reimbursements through payroll.",
+      "Submit claims, advances and GST credits and get them approved without chasing. Approved reimbursements flow straight into payroll.",
   },
   {
     slug: "documents",
@@ -520,9 +520,9 @@ export const features: Feature[] = [
       { q: "Do you support e-signatures?", a: "Yes. Letters can be sent for Aadhaar eSign through Digio; the signed copy is filed on the employee's profile when Digio confirms it." },
     ],
     related: ["employee-management", "recruitment-onboarding", "access-control"],
-    seoTitle: "HR document management and letters",
+    seoTitle: "HR Documents & Letter Generation | AskMiraa",
     seoDescription:
-      "Letter templates, bulk letters, policy acknowledgement, retention rules and private document storage for every employee.",
+      "Generate offer letters and HR documents, send policies for acknowledgement and store every record securely in AskMiraa.",
   },
   {
     slug: "workflows",
@@ -578,9 +578,9 @@ export const features: Feature[] = [
       { q: "Can we connect AskMiraa to our own systems?", a: "Yes. Create scoped API keys and webhook endpoints in Settings. Webhooks are signed so your system can verify they came from AskMiraa." },
     ],
     related: ["attendance-leave", "expenses", "access-control"],
-    seoTitle: "HR workflow automation and approvals",
+    seoTitle: "HR Workflow & Approval Automation | AskMiraa",
     seoDescription:
-      "Multi-level approval chains, email approvals, reminders, lifecycle automation, webhooks and a REST API.",
+      "Approvals that route by reporting line and can be actioned from email. Fewer follow-ups, and every step is logged.",
   },
   {
     slug: "analytics",
@@ -636,9 +636,9 @@ export const features: Feature[] = [
       { q: "Can we get the data into our own BI tool?", a: "Yes. The BI connector writes a CSV to your own S3-compatible bucket every night, or gives your BI tool — Power BI, Excel, Looker Studio — a private feed link to refresh from. Every export is recorded with its field list." },
     ],
     related: ["payroll", "performance", "engagement"],
-    seoTitle: "HR analytics and reporting",
+    seoTitle: "HR Analytics & Reports Dashboard | AskMiraa",
     seoDescription:
-      "Dashboards for headcount, attrition, attendance and payroll cost, with a filterable report library and Excel export.",
+      "Headcount, movement, attrition and cost reports built from the same records payroll uses. Get answers in a click, not a spreadsheet.",
   },
   {
     slug: "engagement",
@@ -694,9 +694,9 @@ export const features: Feature[] = [
       { q: "What is Your Voice?", a: "A channel where employees raise concerns anonymously. Each concern becomes a case HR can respond to without learning who raised it." },
     ],
     related: ["performance", "self-service", "analytics"],
-    seoTitle: "Employee engagement and recognition",
+    seoTitle: "Employee Engagement & Culture Software | AskMiraa",
     seoDescription:
-      "Culture feed, shoutouts, awards, reward points, clubs, surveys, polls and an anonymous Your Voice channel.",
+      "Recognition, surveys and feedback that give every employee a voice. Track engagement and culture inside your HRMS.",
   },
   {
     slug: "access-control",
@@ -753,9 +753,9 @@ export const features: Feature[] = [
       { q: "Can a payroll bureau or CA firm work in our workspace?", a: "Yes, through operator access you grant. Their actions are recorded as theirs, so you can always tell your staff from the bureau's." },
     ],
     related: ["employee-management", "workflows", "documents"],
-    seoTitle: "Role-based access control and security",
+    seoTitle: "Role-Based Access Control for HR Data | AskMiraa",
     seoDescription:
-      "Admin, sub-admin, manager and employee access enforced on the server, with SSO, two-step verification, IP allowlists, SCIM and an insert-only audit log.",
+      "Make sure the right people see the right data. Set roles, teams and permissions for sensitive HR and payroll information.",
   },
 ];
 

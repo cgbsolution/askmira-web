@@ -7,8 +7,9 @@ import { faqGroups } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Frequently asked questions",
-  description: "Answers about getting started with AskMiraa, Indian payroll and compliance, security, AI and pricing.",
+  title: "HRMS & Payroll FAQ | AskMiraa",
+  description:
+    "Answers to common questions about AskMiraa HRMS, payroll, security, integrations, setup and pricing.",
   path: "/resources/faq",
 });
 

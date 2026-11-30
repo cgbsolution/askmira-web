@@ -13,9 +13,9 @@ import { faqGroups } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Ask Miraa — the HR companion with guardrails",
+  title: "Ask Miraa AI: HR Assistant for Your Team | AskMiraa",
   description:
-    "Ask Miraa answers HR questions from your own policies with the source quoted, looks things up and acts with the asker's permissions once they confirm, and is off until your admin switches it on.",
+    "Ask Miraa AI helps your team with HR questions and tasks. It is off by default and every request is logged with the model, outcome and requester.",
   path: "/ai",
 });
 

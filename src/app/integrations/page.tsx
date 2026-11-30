@@ -11,9 +11,9 @@ import { INTEGRATION_CATEGORIES, integrations, type Integration } from "@/lib/co
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Integrations",
+  title: "HRMS Integrations: Tally, Biometric, Banks | AskMiraa",
   description:
-    "AskMiraa works with eSSL and ZKTeco devices, Indian bank files, Tally and Zoho Books, Google and Microsoft sign-in, WhatsApp, Claude and ChatGPT, plus a REST API and webhooks.",
+    "Connect AskMiraa with eSSL and ZKTeco biometrics, bank files, EPFO ECR, Tally, Zoho Books, Slack and Teams, plus a REST API and webhooks.",
   path: "/integrations",
 });
 

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = guideBySlug(slug);
   if (!guide) return {};
-  return pageMetadata({ title: guide.title, description: guide.summary, path: `/resources/guides/${slug}` });
+  return pageMetadata({ title: `${guide.title} · AskMiraa`, description: guide.summary, path: `/resources/guides/${slug}` });
 }
 
 const anchor = (heading: string) =>

@@ -8,8 +8,9 @@ import { CheckList, SectionHeading } from "@/components/sections/primitives";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Customer stories",
-  description: "How HR teams run HR, attendance and payroll on AskMiraa — published with each customer's approval.",
+  title: "Customer Stories | AskMiraa",
+  description:
+    "See how Indian companies use AskMiraa to run HR, attendance and payroll on one employee record.",
   path: "/customers",
 });
 

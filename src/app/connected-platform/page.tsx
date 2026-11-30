@@ -16,9 +16,9 @@ import { screens } from "@/lib/content/screens";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "The connected platform",
+  title: "Connected Business Apps with HRMS | AskMiraa",
   description:
-    "AskMiraa HRMS at the centre, connected to AnytimeHire for hiring, Expense Genie for expenses, CGB Helpdesk for IT support, Saleinx for sales and ProcureFlow for procurement. Real screens, and how each connection works.",
+    "Connect AskMiraa HRMS with hiring, expenses, helpdesk, CRM and procurement apps so employee data flows across your business without re-entry.",
   path: "/connected-platform",
 });
 

@@ -10,8 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 import { siteConfig, signInUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact",
-  description: "Ask about AskMiraa, pricing, partnerships or integrations. Existing customers can find help inside the product.",
+  title: "Contact AskMiraa | Talk to Our Team",
+  description:
+    "Talk to the AskMiraa team about HRMS, payroll, integrations or support. We'll point you to the right next step.",
   path: "/contact",
 });
 

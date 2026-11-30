@@ -3,8 +3,9 @@ import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Privacy policy",
-  description: "How the AskMiraa website handles the information you share with us.",
+  title: "Privacy Policy | AskMiraa",
+  description:
+    "How AskMiraa collects, uses and protects personal data, and the rights you have over it.",
   path: "/privacy",
 });
 
