@@ -6,8 +6,9 @@ import { Eyebrow, EyebrowSpot } from "@/components/sections/primitives";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Book a demo",
-  description: "Book a 30-minute walkthrough of AskMiraa, shaped around how your company runs HR and payroll today.",
+  title: "Book a Demo | AskMiraa HRMS & Payroll",
+  description:
+    "Book a 30-minute AskMiraa walkthrough shaped around how your company works today. See HRMS and payroll on your own use case.",
   path: "/demo",
 });
 

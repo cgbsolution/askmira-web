@@ -25,9 +25,9 @@ type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: "AskMiraa",
-  title: "AskMiraa — HR, payroll and culture for Indian companies",
+  title: "HRMS & Payroll Software for Indian Companies | AskMiraa",
   description:
-    "AskMiraa runs attendance, leave, payroll and statutory filings for Indian companies, and connects HR to hiring, expenses, support, sales and procurement apps.",
+    "HRMS and payroll software for Indian companies. One employee record, PF, ESI, PT and TDS payroll built in, plus attendance and hiring. Book a demo.",
   /** This website's public address — canonical URLs, sitemap, Open Graph. */
   url: trimSlash(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3200"),
   /** The AskMiraa portal ("Sign in"). */

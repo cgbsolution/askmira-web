@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 
 import { siteConfig } from "./site";
 
-/** Title, description, canonical URL and Open Graph for one page. */
+/**
+ * Title, description, canonical URL and Open Graph for one page.
+ * `title` is the full title, brand included: the layout's template is not applied.
+ */
 export function pageMetadata({
   title,
   description,
@@ -13,7 +16,7 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -21,9 +24,9 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       url: path,
-      title: `${title} · AskMiraa`,
+      title,
       description,
     },
-    twitter: { card: "summary_large_image", title: `${title} · AskMiraa`, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }

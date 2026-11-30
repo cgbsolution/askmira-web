@@ -7,9 +7,9 @@ import { IconChip, SectionHeading } from "@/components/sections/primitives";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About AskMiraa",
+  title: "About AskMiraa | HR & Payroll for India",
   description:
-    "AskMiraa is an HR platform built for Indian companies, on a few principles: real numbers, unchangeable history, separated data and AI that shows its working.",
+    "AskMiraa builds HR, payroll and culture software for Indian companies, with one employee record and statutory payroll built in.",
   path: "/about",
 });
 

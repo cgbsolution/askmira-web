@@ -17,9 +17,9 @@ import { FEATURE_GROUPS, features } from "@/lib/content/features";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Platform overview",
+  title: "HRMS Platform: 12 HR Modules, One Record | AskMiraa",
   description:
-    "How AskMiraa's twelve modules — core HR, attendance, payroll, talent, culture and more — work on one employee record.",
+    "Explore AskMiraa's 12 HRMS modules: core HR, attendance, payroll, talent and culture on one employee record, so nothing is typed twice. Book a demo.",
   path: "/platform",
 });
 

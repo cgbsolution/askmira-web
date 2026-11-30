@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const solution = solutionBySlug(slug);
   if (!solution) return {};
-  return pageMetadata({ title: solution.name, description: solution.seoDescription, path: `/solutions/${slug}` });
+  return pageMetadata({ title: solution.seoTitle, description: solution.seoDescription, path: `/solutions/${slug}` });
 }
 
 const TONES: PanelTone[] = ["marigold", "blush", "cream"];

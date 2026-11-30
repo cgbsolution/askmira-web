@@ -2,8 +2,9 @@ import { LegalPage } from "@/components/sections/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Terms of service",
-  description: "The terms for using the AskMiraa website.",
+  title: "Terms of Service | AskMiraa",
+  description:
+    "The terms that govern your use of AskMiraa's HR, payroll and culture platform.",
   path: "/terms",
 });
 

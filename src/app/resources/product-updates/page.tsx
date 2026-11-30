@@ -9,8 +9,9 @@ import { productUpdates } from "@/lib/content/resources";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Product updates",
-  description: "What the AskMiraa team has shipped recently, newest first.",
+  title: "Product Updates & Release Notes | AskMiraa",
+  description:
+    "See what's new in AskMiraa: the latest features, improvements and fixes across HR, payroll, talent and platform modules.",
   path: "/resources/product-updates",
 });
 

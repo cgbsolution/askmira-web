@@ -13,8 +13,9 @@ import { guides, productUpdates } from "@/lib/content/resources";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Resources",
-  description: "Practical guides for Indian HR and payroll teams, AskMiraa product updates, FAQs and customer stories.",
+  title: "HR & Payroll Guides for India | AskMiraa",
+  description:
+    "Practical guides on HR, payroll and compliance for Indian companies, from PF and ESI basics to running your first payroll.",
   path: "/resources",
 });
 
