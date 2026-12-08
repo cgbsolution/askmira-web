@@ -7,16 +7,18 @@ import { DemoSection } from "@/components/sections/DemoSection";
 import { FaqList } from "@/components/sections/FaqList";
 import { PricingHero } from "@/components/sections/pricing/PlanCards";
 import { PlanComparison } from "@/components/sections/pricing/PlanComparison";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CheckList, Eyebrow, SectionHeading } from "@/components/sections/primitives";
 import { Button } from "@/components/ui/button";
 import { faqGroups } from "@/lib/content/faq";
 import { CUSTOM_PLANS } from "@/lib/content/pricing";
+import { breadcrumbJsonLd, softwareApplicationJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "HRMS & Payroll Software Pricing India | AskMiraa",
+  title: "HRMS & Payroll Software Pricing India | Ask Miraa",
   description:
-    "See AskMiraa pricing for HRMS and payroll software in India. Turn on only the modules you need and scale as your team grows. Book a demo.",
+    "See Ask Miraa pricing for HRMS and payroll software in India. Turn on only the modules you need and scale as your team grows. Book a demo.",
   path: "/pricing",
 });
 
@@ -40,6 +42,7 @@ const CUSTOM_ICONS = [SpotTeam, SpotHeadset];
 export default function PricingPage() {
   const pricingFaqs = [
     ...(faqGroups.find((g) => g.title === "Pricing")?.items ?? []),
+    ...(faqGroups.find((g) => g.title === "AI")?.items.slice(0, 1) ?? []),
     ...(faqGroups.find((g) => g.title === "Getting started")?.items.slice(0, 2) ?? []),
   ];
   return (
@@ -131,6 +134,8 @@ export default function PricingPage() {
         lead="Tell us your headcount and which plan you are looking at. We will set up your workspace or a free trial with you."
         topic="pricing"
       />
+      <JsonLd data={softwareApplicationJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Pricing", path: "/pricing" }])} />
     </>
   );
 }

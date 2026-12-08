@@ -11,9 +11,11 @@ import { FaqList } from "@/components/sections/FaqList";
 import { IconChip, MockStage, SectionHeading } from "@/components/sections/primitives";
 import { faqGroups } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Ask Miraa AI: HR Assistant for Your Team | AskMiraa",
+  title: "Ask Miraa AI: HR Assistant for Your Team | Ask Miraa",
   description:
     "Ask Miraa AI helps your team with HR questions and tasks. It is off by default and every request is logged with the model, outcome and requester.",
   path: "/ai",
@@ -36,7 +38,7 @@ const CAPABILITIES: { icon: SpotIcon; title: string; body: string; points: strin
     icon: SpotToggle,
     title: "Does it for you, when you confirm",
     body: "Apply for leave, raise an attendance correction or a ticket, approve what waits on you, move a deal in Saleinx or approve in ProcureFlow. Miraa shows what it will do; nothing happens until you confirm.",
-    points: ["The module's own rules are checked first", "Leave only against the balance you have", "Recorded as done through Ask Miraa"],
+    points: ["The module's own rules are checked first", "Leave only against the balance you have", "Recorded as done through Ask Miraa AI"],
   },
   {
     icon: SpotChart,
@@ -47,8 +49,8 @@ const CAPABILITIES: { icon: SpotIcon; title: string; body: string; points: strin
   {
     icon: SpotPlug,
     title: "Your AI assistant, connected",
-    body: "Connect AskMiraa to Claude or ChatGPT over MCP. The assistant signs in as the person and gets exactly their permissions.",
-    points: ["Sign-in with OAuth", "Every call recorded", "The same permissions as in AskMiraa"],
+    body: "Connect Ask Miraa to Claude or ChatGPT over MCP. The assistant signs in as the person and gets exactly their permissions.",
+    points: ["Sign-in with OAuth", "Every call recorded", "The same permissions as in Ask Miraa"],
   },
 ];
 
@@ -72,7 +74,7 @@ const RULES: { icon: SpotIcon; title: string; body: string }[] = [
   { icon: SpotPlane, title: "Transfers are recorded", body: "Any data sent to a provider outside India is recorded with the provider, the purpose and the categories of data." },
   { icon: SpotAuditLog, title: "Every request logged", body: "The model used, the outcome and who asked — published to admins in the AI Trust Center." },
   { icon: SpotLock, title: "Never more than the asker", body: "Miraa works with the signed-in person's permissions. It cannot see what they cannot." },
-  { icon: SpotMira, title: "Quick lookups without AI", body: "With AI off, Miraa still answers common questions by rule, and nothing leaves AskMiraa." },
+  { icon: SpotMira, title: "Quick lookups without AI", body: "With AI off, Miraa still answers common questions by rule, and nothing leaves Ask Miraa." },
   { icon: SpotPlug, title: "Your choice of AI", body: "Each workspace picks Anthropic, OpenAI, Google Gemini or its own Ollama server, with its own key." },
 ];
 
@@ -84,7 +86,7 @@ export default function AiPage() {
         eyebrow="Ask Miraa AI"
         eyebrowIcon={SpotMira}
         title="An HR companion that shows its working"
-        lead="Ask Miraa answers questions from your own policies and records, quotes where the answer came from, and never sees more than the person asking."
+        lead="Ask Miraa AI answers questions from your own policies and records, quotes where the answer came from, and never sees more than the person asking."
         secondary={{ label: "The rules Miraa follows", href: "#guardrails" }}
         visual={
           <AppWindow screen={screens.amMira} priority className="mx-auto max-w-5xl shadow-frame" />
@@ -96,7 +98,7 @@ export default function AiPage() {
           <SectionHeading
             id="capabilities-heading"
             eyebrow="What it does"
-            title="Three ways AI helps inside AskMiraa"
+            title="Three ways AI helps inside Ask Miraa"
             lead="Each one is built so a person can check the result — not just trust it."
           />
           <Stagger className="mt-14 grid gap-4 lg:grid-cols-3">
@@ -154,7 +156,7 @@ export default function AiPage() {
             id="across-heading"
             eyebrow="Across your apps"
             title="Questions managers ask, and what Miraa answers today"
-            lead="Miraa reads AnytimeHire, Expense Genie, CGB Helpdesk, Saleinx and ProcureFlow where they are connected, and AskMiraa's own budgets. It acts only when the person asking confirms."
+            lead="Miraa reads AnytimeHire, Expense Genie, CGB Helpdesk, Saleinx and ProcureFlow where they are connected, and Ask Miraa's own budgets. It acts only when the person asking confirms."
           />
           <MiraAcross className="mt-12" />
         </div>
@@ -190,7 +192,8 @@ export default function AiPage() {
         </div>
       </section>
 
-      <CtaBand title="See Ask Miraa answer your questions" lead="Bring a policy question your team asks every week. We will show you the answer, and where it came from." />
+      <CtaBand title="See Ask Miraa AI answer your questions" lead="Bring a policy question your team asks every week. We will show you the answer, and where it came from." />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Ask Miraa AI", path: "/ai" }])} />
     </>
   );
 }

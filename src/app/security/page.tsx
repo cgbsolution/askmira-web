@@ -9,11 +9,13 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CheckList, Eyebrow, IconChip, MockStage, SectionHeading } from "@/components/sections/primitives";
 import { faqGroups } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "HR Data Security & DPDP Compliance | AskMiraa",
+  title: "HR Data Security & DPDP Compliance | Ask Miraa",
   description:
-    "How AskMiraa protects HR data: workspace isolation, an uneditable audit log, SSO and two-step sign-in, encrypted PAN fields and DPDP consent tools.",
+    "How Ask Miraa protects HR data: workspace isolation, an uneditable audit log, SSO and two-step sign-in, encrypted PAN fields and DPDP consent tools.",
   path: "/security",
 });
 
@@ -53,7 +55,7 @@ const SIGN_IN = [
 
 const DATA = [
   "PAN and similar identifiers encrypted at rest",
-  "Files kept in private storage and served only through AskMiraa, which checks who is asking",
+  "Files kept in private storage and served only through Ask Miraa, which checks who is asking",
   "Uploads checked by their content, not just their name",
   "Consent recorded per purpose; employees can raise requests about their data",
   "Retention rules decide how long each kind of record is kept",
@@ -68,7 +70,7 @@ export default function SecurityPage() {
         eyebrow="Security & privacy"
         eyebrowIcon={SpotShield}
         title="Built like payroll depends on it"
-        lead="Salaries, bank accounts and identity numbers are some of the most sensitive data a company holds. Here is how AskMiraa looks after them — described as it is built, not as a promise."
+        lead="Salaries, bank accounts and identity numbers are some of the most sensitive data a company holds. Here is how Ask Miraa looks after them — described as it is built, not as a promise."
         secondary={{ label: "Send us your questionnaire", href: "/contact" }}
       />
 
@@ -134,10 +136,11 @@ export default function SecurityPage() {
 
       <CtaBand
         title="Have a security questionnaire?"
-        lead="Send it over. We will answer each question about how AskMiraa is built, in writing."
+        lead="Send it over. We will answer each question about how Ask Miraa is built, in writing."
         primary={{ label: "Contact us", href: "/contact" }}
         secondary={{ label: "Book a demo", href: "/demo" }}
       />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Security", path: "/security" }])} />
     </>
   );
 }

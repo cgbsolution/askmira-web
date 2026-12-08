@@ -72,6 +72,7 @@ export const PLANS: Plan[] = [
       "Helpdesk",
       "Mobile app and self-service",
       "Multiple companies (legal entities)",
+      "Ask Miraa AI, off until your admin switches it on",
     ],
   },
   {
@@ -99,7 +100,7 @@ export const PLANS: Plan[] = [
     id: "ultimate",
     segment: "Complete suite",
     name: "Ultimate",
-    tagline: "Everything AskMiraa does — from hiring to performance, culture and Ask Miraa.",
+    tagline: "Everything Ask Miraa does — from hiring to performance and culture.",
     price: 6999,
     period: "/month",
     includedEmployees: 50,
@@ -113,7 +114,6 @@ export const PLANS: Plan[] = [
       "Culture: shoutouts, awards and clubs",
       "Hiring and careers site",
       "Learning and rewards",
-      "Ask Miraa, the AI companion",
     ],
   },
 ];
@@ -176,6 +176,14 @@ export const COMPARISON: ComparisonGroup[] = [
     ],
   },
   {
+    title: "Ask Miraa AI",
+    rows: [
+      { feature: "Answers from your policies and records, with the source shown", from: "core" },
+      { feature: "Acts with the asker's permissions, only after they confirm", from: "core" },
+      { feature: "Off until your admin switches it on; every request logged", from: "core" },
+    ],
+  },
+  {
     title: "Companies and projects",
     rows: [
       { feature: "Multiple companies (legal entities) with their own logo", from: "core" },
@@ -202,11 +210,10 @@ export const COMPARISON: ComparisonGroup[] = [
     ],
   },
   {
-    title: "Hiring and AI",
+    title: "Hiring",
     rows: [
       { feature: "Requisitions, pipeline, interviews and offers", from: "ultimate" },
       { feature: "Careers site and job boards", from: "ultimate" },
-      { feature: "Ask Miraa, the AI companion", from: "ultimate" },
     ],
   },
   {

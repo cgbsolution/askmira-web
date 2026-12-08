@@ -11,6 +11,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { IconChip, MockStage, SectionHeading, type PanelTone } from "@/components/sections/primitives";
 import { featureBySlug, features } from "@/lib/content/features";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -108,7 +110,7 @@ export default async function FeaturePage({ params }: Props) {
 
       <section className="section-y bg-background" aria-labelledby="faq-heading">
         <div className="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <SectionHeading id="faq-heading" align="left" title="Questions about this" lead={`${feature.name} in AskMiraa, in a few short answers.`} />
+          <SectionHeading id="faq-heading" align="left" title="Questions about this" lead={`${feature.name} in Ask Miraa, in a few short answers.`} />
           <FaqList items={feature.faqs} />
         </div>
       </section>
@@ -122,7 +124,8 @@ export default async function FeaturePage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand title={`See ${feature.name.toLowerCase()} in AskMiraa`} />
+      <CtaBand title={`See ${feature.name.toLowerCase()} in Ask Miraa`} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Platform overview", path: "/platform" }, { name: feature.name, path: `/features/${feature.slug}` }])} />
     </>
   );
 }

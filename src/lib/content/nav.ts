@@ -41,7 +41,7 @@ export const resourceLinks: NavLink[] = [
   { title: "Guides", href: "/resources", description: "Practical how-tos for payroll, attendance and setup.", icon: SpotBook },
   { title: "Product updates", href: "/resources/product-updates", description: "What we have shipped recently.", icon: SpotNews },
   { title: "FAQ", href: "/resources/faq", description: "Setup, payroll, security and AI questions.", icon: SpotQuestion },
-  { title: "Customer stories", href: "/customers", description: "How teams run HR on AskMiraa.", icon: SpotQuote },
+  { title: "Customer stories", href: "/customers", description: "How teams run HR on Ask Miraa.", icon: SpotQuote },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [

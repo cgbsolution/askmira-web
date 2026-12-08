@@ -4,6 +4,8 @@ import { Caveat, Fraunces, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -27,7 +29,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.title, template: "%s · AskMiraa" },
+  title: { default: siteConfig.title, template: "%s · Ask Miraa" },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
@@ -58,19 +60,20 @@ export const metadata: Metadata = {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
   formatDetection: { telephone: false },
+  // Search Console and Bing Webmaster Tools ownership tags, once the codes are set.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#fef8f4",
   colorScheme: "light",
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/icons/icon-512.png`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -86,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Without JavaScript, scroll-reveal content must still be visible. */}
         <noscript
           dangerouslySetInnerHTML={{
-            __html: "<style>[data-reveal]{opacity:1!important;transform:none!important}</style>",
+            __html: "<style>[data-reveal]{opacity:1!important;transform:none!important}[data-faq-answer]{grid-template-rows:1fr!important}</style>",
           }}
         />
         <MotionProvider>
@@ -96,10 +99,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <SiteFooter />
         </MotionProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
       </body>
     </html>
   );

@@ -9,11 +9,13 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { INTEGRATION_CATEGORIES, integrations, type Integration } from "@/lib/content/integrations";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "HRMS Integrations: Tally, Biometric, Banks | AskMiraa",
+  title: "HRMS Integrations: Tally, Biometric, Banks | Ask Miraa",
   description:
-    "Connect AskMiraa with eSSL and ZKTeco biometrics, bank files, EPFO ECR, Tally, Zoho Books, Slack and Teams, plus a REST API and webhooks.",
+    "Connect Ask Miraa with eSSL and ZKTeco biometrics, bank files, EPFO ECR, Tally, Zoho Books, Slack and Teams, plus a REST API and webhooks.",
   path: "/integrations",
 });
 
@@ -146,10 +148,11 @@ export default function IntegrationsPage() {
 
       <CtaBand
         title="Need something that is not listed?"
-        lead="Tell us what you run today. We will tell you honestly whether AskMiraa connects to it, and how."
+        lead="Tell us what you run today. We will tell you honestly whether Ask Miraa connects to it, and how."
         primary={{ label: "Ask about an integration", href: "/contact" }}
         secondary={{ label: "Book a demo", href: "/demo" }}
       />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Integrations", path: "/integrations" }])} />
     </>
   );
 }

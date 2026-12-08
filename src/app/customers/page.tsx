@@ -1,93 +1,123 @@
-import { SpotQuote } from "@/components/illustrations/spots";
+import { Building2 } from "lucide-react";
 
-import { Reveal } from "@/components/motion/Reveal";
+import { SpotQuote } from "@/components/illustrations/spots";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { StoryCard, type CustomerStory } from "@/components/sections/StoryCard";
 import { CheckList, SectionHeading } from "@/components/sections/primitives";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Badge } from "@/components/ui/badge";
+import { breadcrumbJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Customer Stories | AskMiraa",
+  title: "Customer Stories | Ask Miraa",
   description:
-    "See how Indian companies use AskMiraa to run HR, attendance and payroll on one employee record.",
+    "Companies running HR, attendance and payroll on Ask Miraa, named with their agreement. Their full stories follow as each one approves them.",
   path: "/customers",
 });
 
 /**
- * Approved customer stories go here. Until there is one, the page shows a
- * clearly labelled example so the layout can be reviewed — never an invented
- * customer presented as real.
+ * Companies that run on Ask Miraa, by name only. Logos, quotes and results
+ * appear only once each company has approved them in writing.
+ *
+ * `group`: a company in Ask Miraa's own group of companies. It is said on the
+ * page, so no buyer or review site finds the link undisclosed.
  */
-const STORIES: CustomerStory[] = [];
+const CUSTOMERS: { name: string; group?: boolean }[] = [
+  { name: "Promitheia Technologies" },
+  { name: "TransferIT Solutions" },
+  { name: "Virtue e-Varsity" },
+  { name: "Artbox Solutions", group: true },
+  { name: "DIAA Jewels", group: true },
+];
 
-const EXAMPLE: CustomerStory = {
-  company: "[Customer name]",
-  industry: "[Industry]",
-  size: "[Headcount]",
-  quote: "[The customer's own words, approved by them before publishing.]",
-  person: "[Name]",
-  role: "[Role, company]",
-  results: [
-    { value: "[—]", label: "[Measured result]" },
-    { value: "[—]", label: "[Measured result]" },
-    { value: "[—]", label: "[Measured result]" },
-  ],
-  placeholder: true,
-};
+/** Full stories, each approved by the customer before it is published. */
+const STORIES: CustomerStory[] = [];
 
 export default function CustomersPage() {
   return (
     <>
       <PageHero
-        eyebrow="Customer stories"
+        eyebrow="Customers"
         eyebrowIcon={SpotQuote}
-        title="Stories from HR teams on AskMiraa"
-        lead="We are onboarding our first customers now. Their stories will appear here in their own words, with their numbers, and only with their permission."
+        title="Companies running on Ask Miraa"
+        lead="These teams run their HR, attendance and payroll on Ask Miraa today. Their full stories will follow in their own words, with their own numbers, as each one approves them."
       />
+
+      <section className="section-y-sm bg-background" aria-labelledby="customers-heading">
+        <div className="container-site">
+          <h2 id="customers-heading" className="sr-only">
+            Customers
+          </h2>
+          <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CUSTOMERS.map((c) => (
+              <StaggerItem key={c.name}>
+                <div className="flex h-full items-center gap-4 rounded-3xl border border-cream-200 bg-white p-6">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-blush-50 text-brand-800">
+                    <Building2 className="size-6" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-xl font-semibold text-ink-950">{c.name}</p>
+                    {c.group && (
+                      <Badge variant="muted" className="mt-1.5">
+                        Group company
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          {CUSTOMERS.some((c) => c.group) && (
+            <p className="mt-5 text-sm text-ink-500">
+              Group companies belong to the same group of companies as Ask Miraa.
+            </p>
+          )}
+        </div>
+      </section>
 
       <section className="section-y-sm bg-background" aria-labelledby="stories-heading">
         <div className="container-site">
-          <h2 id="stories-heading" className="sr-only">
-            Stories
-          </h2>
           {STORIES.length > 0 ? (
-            <div className="grid gap-6 lg:grid-cols-2">
-              {STORIES.map((s) => (
-                <StoryCard key={s.company} story={s} />
-              ))}
-            </div>
+            <>
+              <h2 id="stories-heading" className="font-display text-display-3 font-semibold text-ink-950">
+                Customer stories
+              </h2>
+              <div className="mt-10 grid gap-6 lg:grid-cols-2">
+                {STORIES.map((s) => (
+                  <StoryCard key={s.company} story={s} />
+                ))}
+              </div>
+            </>
           ) : (
-            <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-              <Reveal className="pt-4">
-                <StoryCard story={EXAMPLE} />
-              </Reveal>
-              <Reveal delay={0.1}>
-                <SectionHeading
-                  align="left"
-                  as="h3"
-                  title="What every story will include"
-                  lead="We would rather show you an empty page than a made-up customer."
-                />
-                <CheckList
-                  className="mt-8"
-                  items={[
-                    "The company's name and logo, with their written approval",
-                    "A quote from a named person, in their own words",
-                    "Results they measured themselves, with the period they cover",
-                    "Which AskMiraa modules they use, and what they replaced",
-                  ]}
-                />
-              </Reveal>
-            </div>
+            <Reveal className="max-w-2xl">
+              <SectionHeading
+                id="stories-heading"
+                align="left"
+                title="What every story will include"
+                lead="A story goes up only when the customer has read and approved every word of it."
+              />
+              <CheckList
+                className="mt-8"
+                items={[
+                  "The company's name and logo, with their written approval",
+                  "A quote from a named person, in their own words",
+                  "Results they measured themselves, with the period they cover",
+                  "Which Ask Miraa modules they use, and what they replaced",
+                ]}
+              />
+            </Reveal>
           )}
         </div>
       </section>
 
       <CtaBand
-        title="Could your team be one of the first stories?"
+        title="See what Ask Miraa would do for your team"
         lead="Book a demo and tell us what you want HR to stop spending its month on."
       />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Customers", path: "/customers" }])} />
     </>
   );
 }

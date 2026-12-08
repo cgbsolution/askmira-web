@@ -9,8 +9,27 @@
 
 const trimSlash = (value: string) => value.replace(/\/+$/, "");
 
+/**
+ * The site's one public address. Every canonical URL, Open Graph URL, sitemap
+ * entry and the robots.txt sitemap line are built from it.
+ *
+ * A production build always uses this address, whatever the host's environment
+ * says. Until December 2026 a stale NEXT_PUBLIC_SITE_URL on the host pointed
+ * every canonical at www.askmira.com, a domain that redirects to an unrelated
+ * site, which kept askmiraa.com out of Google. NEXT_PUBLIC_SITE_URL is now read
+ * only by `next dev`.
+ */
+export const PRODUCTION_URL = "https://www.askmiraa.com";
+
+const siteUrl =
+  process.env.NODE_ENV === "production"
+    ? PRODUCTION_URL
+    : trimSlash(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3200");
+
 type SiteConfig = {
   name: string;
+  /** Other spellings people search for; schema.org alternateName. */
+  alternateNames: string[];
   title: string;
   description: string;
   url: string;
@@ -24,13 +43,15 @@ type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  name: "AskMiraa",
-  title: "HRMS & Payroll Software for Indian Companies | AskMiraa",
+  /** The one spelling of the brand in visible copy, titles and schema (decided 4 Dec 2026). */
+  name: "Ask Miraa",
+  alternateNames: ["AskMiraa"],
+  title: "HRMS & Payroll Software for Indian Companies | Ask Miraa",
   description:
     "HRMS and payroll software for Indian companies. One employee record, PF, ESI, PT and TDS payroll built in, plus attendance and hiring. Book a demo.",
   /** This website's public address — canonical URLs, sitemap, Open Graph. */
-  url: trimSlash(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3200"),
-  /** The AskMiraa portal ("Sign in"). */
+  url: siteUrl,
+  /** The Ask Miraa portal ("Sign in"). */
   appUrl: trimSlash(process.env.NEXT_PUBLIC_APP_URL || "https://app.askmiraa.com"),
   locale: "en_IN",
 

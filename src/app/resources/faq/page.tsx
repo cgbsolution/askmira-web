@@ -5,11 +5,13 @@ import { FaqList } from "@/components/sections/FaqList";
 import { PageHero } from "@/components/sections/PageHero";
 import { faqGroups } from "@/lib/content/faq";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "HRMS & Payroll FAQ | AskMiraa",
+  title: "HRMS & Payroll FAQ | Ask Miraa",
   description:
-    "Answers to common questions about AskMiraa HRMS, payroll, security, integrations, setup and pricing.",
+    "Answers to common questions about Ask Miraa HRMS, payroll, security, integrations, setup and pricing.",
   path: "/resources/faq",
 });
 
@@ -17,11 +19,6 @@ const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 
 export default function FaqPage() {
   const all = faqGroups.flatMap((g) => g.items);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
   return (
     <>
       <PageHero
@@ -54,7 +51,8 @@ export default function FaqPage() {
         </div>
       </section>
       <CtaBand />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={faqPageJsonLd(all)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Resources", path: "/resources" }, { name: "FAQ", path: "/resources/faq" }])} />
     </>
   );
 }

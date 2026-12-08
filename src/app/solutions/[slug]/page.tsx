@@ -13,6 +13,8 @@ import { featureBySlug } from "@/lib/content/features";
 import { solutionBySlug, solutions } from "@/lib/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -71,7 +73,7 @@ export default async function SolutionPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="outcomes" className="section-y bg-background" aria-label="How AskMiraa helps">
+      <section id="outcomes" className="section-y bg-background" aria-label="How Ask Miraa helps">
         <div className="container-site grid gap-20 lg:gap-28">
           {solution.outcomes.map((o, i) => {
             const feature = featureBySlug(o.feature);
@@ -133,6 +135,7 @@ export default async function SolutionPage({ params }: Props) {
       </section>
 
       <DemoSection />
+      <JsonLd data={breadcrumbJsonLd([{ name: solution.name, path: `/solutions/${solution.slug}` }])} />
     </>
   );
 }

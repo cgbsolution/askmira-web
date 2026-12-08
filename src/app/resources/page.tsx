@@ -11,9 +11,11 @@ import { ArrowLink, SectionHeading } from "@/components/sections/primitives";
 import { Badge } from "@/components/ui/badge";
 import { guides, productUpdates } from "@/lib/content/resources";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "HR & Payroll Guides for India | AskMiraa",
+  title: "HR & Payroll Guides for India | Ask Miraa",
   description:
     "Practical guides on HR, payroll and compliance for Indian companies, from PF and ESI basics to running your first payroll.",
   path: "/resources",
@@ -22,7 +24,7 @@ export const metadata = pageMetadata({
 const HUBS = [
   { icon: SpotNews, title: "Product updates", body: "What we have shipped recently, newest first.", href: "/resources/product-updates" },
   { icon: SpotQuestion, title: "FAQ", body: "Setup, payroll, security, AI and pricing questions.", href: "/resources/faq" },
-  { icon: SpotQuote, title: "Customer stories", body: "How teams run HR on AskMiraa.", href: "/customers" },
+  { icon: SpotQuote, title: "Customer stories", body: "How teams run HR on Ask Miraa.", href: "/customers" },
 ];
 
 export default function ResourcesPage() {
@@ -32,7 +34,7 @@ export default function ResourcesPage() {
         eyebrow="Resources"
         eyebrowIcon={SpotBook}
         title="Practical help for Indian HR teams"
-        lead="Guides that are useful whether or not you choose AskMiraa, a log of what we ship, and straight answers to common questions."
+        lead="Guides that are useful whether or not you choose Ask Miraa, a log of what we ship, and straight answers to common questions."
         primary={null}
       />
 
@@ -101,6 +103,7 @@ export default function ResourcesPage() {
       </section>
 
       <CtaBand />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Resources", path: "/resources" }])} />
     </>
   );
 }

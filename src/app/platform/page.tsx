@@ -15,11 +15,13 @@ import { Showcase } from "@/components/sections/home/Showcase";
 import { SectionHeading } from "@/components/sections/primitives";
 import { FEATURE_GROUPS, features } from "@/lib/content/features";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "HRMS Platform: 12 HR Modules, One Record | AskMiraa",
+  title: "HRMS Platform: 12 HR Modules, One Record | Ask Miraa",
   description:
-    "Explore AskMiraa's 12 HRMS modules: core HR, attendance, payroll, talent and culture on one employee record, so nothing is typed twice. Book a demo.",
+    "Explore Ask Miraa's 12 HRMS modules: core HR, attendance, payroll, talent and culture on one employee record, so nothing is typed twice. Book a demo.",
   path: "/platform",
 });
 
@@ -39,7 +41,7 @@ export default function PlatformPage() {
         eyebrow="Platform overview"
         eyebrowIcon={SpotDashboard}
         title="One employee record. Every HR process."
-        lead="AskMiraa is twelve modules built on a single record of each person — so attendance feeds payroll, reviews feed increments, and nothing is typed twice."
+        lead="Ask Miraa is twelve modules built on a single record of each person — so attendance feeds payroll, reviews feed increments, and nothing is typed twice."
         secondary={{ label: "See all features", href: "#all-features" }}
         visual={
           <MacBook screen={screens.amHome} priority />
@@ -54,7 +56,7 @@ export default function PlatformPage() {
               align="left"
               eyebrow="How it fits together"
               title="Data moves between modules on its own, with a record of each step"
-              lead="These are the hand-offs that usually happen by spreadsheet and email. In AskMiraa they are part of the product."
+              lead="These are the hand-offs that usually happen by spreadsheet and email. In Ask Miraa they are part of the product."
             />
           </div>
           <Reveal>
@@ -110,6 +112,7 @@ export default function PlatformPage() {
       <IntegrationsCloud />
       <SecurityGrid />
       <CtaBand />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Platform overview", path: "/platform" }])} />
     </>
   );
 }

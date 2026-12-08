@@ -6,6 +6,7 @@ import {
   SpotChart,
   SpotHeart,
   SpotIdCard,
+  SpotMira,
   SpotOrg,
   SpotPayslip,
   SpotPhone,
@@ -30,7 +31,8 @@ const GROUP_ICONS: Record<string, SpotIcon> = {
   "Companies and projects": SpotChart,
   "Travel and expense": SpotReceipt,
   "Performance and culture": SpotHeart,
-  "Hiring and AI": SpotRecruit,
+  "Ask Miraa AI": SpotMira,
+  Hiring: SpotRecruit,
   "Security, in every plan": SpotShield,
 };
 

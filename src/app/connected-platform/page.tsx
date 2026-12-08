@@ -14,11 +14,13 @@ import { ScreenTour } from "@/components/sections/screens/ScreenTour";
 import { WindowStack } from "@/components/sections/screens/WindowStack";
 import { screens } from "@/lib/content/screens";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Connected Business Apps with HRMS | AskMiraa",
+  title: "Connected Business Apps with HRMS | Ask Miraa",
   description:
-    "Connect AskMiraa HRMS with hiring, expenses, helpdesk, CRM and procurement apps so employee data flows across your business without re-entry.",
+    "Connect Ask Miraa HRMS with hiring, expenses, helpdesk, CRM and procurement apps so employee data flows across your business without re-entry.",
   path: "/connected-platform",
 });
 
@@ -29,17 +31,17 @@ const TODAY = [
   "Requisitions with a CTC range, approved in order — then opened in AnytimeHire",
   "Payroll paid, Expense Genie spend and ProcureFlow purchasing beside each budget",
   "The Saleinx pipeline in the same view",
-  "Ask Miraa answering “can we afford it?” from the budget",
+  "Ask Miraa AI answering “can we afford it?” from the budget",
 ];
 
 export default function ConnectedPlatformPage() {
   return (
     <>
       <DarkHero
-        eyebrow="The AskMiraa platform"
+        eyebrow="The Ask Miraa platform"
         eyebrowIcon={SpotConnected}
         title="Your HRMS, connected to the rest of the business"
-        lead="AskMiraa runs people, attendance and payroll. Hiring, expenses, IT support, sales and procurement connect to it."
+        lead="Ask Miraa runs people, attendance and payroll. Hiring, expenses, IT support, sales and procurement connect to it."
         secondary={{ label: "Follow one hire end to end", href: "#journey" }}
         visual={<WindowStack />}
       />
@@ -78,12 +80,12 @@ export default function ConnectedPlatformPage() {
               Can we afford to grow?
             </h2>
             <p className="mt-5 text-lead text-white/75">
-              Headcount budgets live in AskMiraa, next to the people who fill them — and the spend, purchasing and pipeline that decide them.
+              Headcount budgets live in Ask Miraa, next to the people who fill them — and the spend, purchasing and pipeline that decide them.
             </p>
             <div className="mt-8 grid gap-6">
               <div>
                 <p className="flex items-center gap-2 text-sm font-semibold">
-                  <CircleCheck className="size-4 text-success-50" aria-hidden /> In AskMiraa
+                  <CircleCheck className="size-4 text-success-50" aria-hidden /> In Ask Miraa
                 </p>
                 <ul className="mt-3 grid gap-2 text-[0.9375rem] text-white/75">
                   {TODAY.map((t) => (
@@ -113,8 +115,8 @@ export default function ConnectedPlatformPage() {
           <SectionHeading
             id="apps-heading"
             eyebrow="The apps"
-            title="What each app does, and how it joins AskMiraa"
-            lead="AskMiraa is the record of who works here. Connected apps read people, departments and managers from it."
+            title="What each app does, and how it joins Ask Miraa"
+            lead="Ask Miraa is the record of who works here. Connected apps read people, departments and managers from it."
           />
           <div className="mt-12 sm:mt-14">
             <AppDetails />
@@ -127,7 +129,7 @@ export default function ConnectedPlatformPage() {
           <SectionHeading
             id="mira-across-heading"
             tone="dark"
-            eyebrow="Ask Miraa"
+            eyebrow="Ask Miraa AI"
             title="Ask once, answered from the app that knows"
             lead="Miraa works as the person asking, with their permissions. It answers, and acts only when that person confirms."
           />
@@ -154,8 +156,9 @@ export default function ConnectedPlatformPage() {
 
       <DemoSection
         title="See the platform with your own numbers"
-        lead="Tell us which apps you run today. We will show you how they connect to AskMiraa."
+        lead="Tell us which apps you run today. We will show you how they connect to Ask Miraa."
       />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Connected platform", path: "/connected-platform" }])} />
     </>
   );
 }

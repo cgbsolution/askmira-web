@@ -7,11 +7,13 @@ import { formatLongDate } from "@/components/sections/ResourceCard";
 import { Badge } from "@/components/ui/badge";
 import { productUpdates } from "@/lib/content/resources";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Product Updates & Release Notes | AskMiraa",
+  title: "Product Updates & Release Notes | Ask Miraa",
   description:
-    "See what's new in AskMiraa: the latest features, improvements and fixes across HR, payroll, talent and platform modules.",
+    "See what's new in Ask Miraa: the latest features, improvements and fixes across HR, payroll, talent and platform modules.",
   path: "/resources/product-updates",
 });
 
@@ -21,7 +23,7 @@ export default function ProductUpdatesPage() {
       <PageHero
         eyebrow="Product updates"
         eyebrowIcon={SpotMegaphone}
-        title="What's new in AskMiraa"
+        title="What's new in Ask Miraa"
         lead="The changes we have shipped lately, newest first."
         primary={null}
       />
@@ -56,6 +58,7 @@ export default function ProductUpdatesPage() {
         </div>
       </section>
       <CtaBand />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Resources", path: "/resources" }, { name: "Product updates", path: "/resources/product-updates" }])} />
     </>
   );
 }

@@ -24,7 +24,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: "hr-teams",
-    name: "AskMiraa for HR teams",
+    name: "Ask Miraa for HR teams",
     label: "HR teams",
     short: "Spend the month on people, not on chasing data.",
     icon: SpotTeam,
@@ -72,13 +72,13 @@ export const solutions: Solution[] = [
       { title: "Any day", body: "Run a headcount or attrition report in a click instead of a day of spreadsheets." },
     ],
     features: ["employee-management", "attendance-leave", "self-service", "workflows", "documents", "analytics"],
-    seoTitle: "HRMS Software for HR Teams | AskMiraa",
+    seoTitle: "HRMS Software for HR Teams | Ask Miraa",
     seoDescription:
-      "AskMiraa gives HR teams one employee record for hiring, attendance, payroll and performance, so work stops moving by spreadsheet and email.",
+      "Ask Miraa gives HR teams one employee record for hiring, attendance, payroll and performance, so work stops moving by spreadsheet and email.",
   },
   {
     slug: "employees",
-    name: "AskMiraa for employees",
+    name: "Ask Miraa for employees",
     label: "Employees",
     short: "Your leave, pay and documents, without asking anyone.",
     icon: SpotPerson,
@@ -126,13 +126,13 @@ export const solutions: Solution[] = [
       { title: "Tax season", body: "Declare investments and upload proofs where your payslip lives." },
     ],
     features: ["self-service", "attendance-leave", "payroll", "engagement", "documents", "expenses"],
-    seoTitle: "Employee Self-Service App for Staff | AskMiraa",
+    seoTitle: "Employee Self-Service App for Staff | Ask Miraa",
     seoDescription:
       "A simple self-service app for payslips, leave, attendance, documents and requests. Employees help themselves, on any screen.",
   },
   {
     slug: "managers",
-    name: "AskMiraa for managers",
+    name: "Ask Miraa for managers",
     label: "Managers",
     short: "Lead your team without the admin.",
     icon: SpotOrg,
@@ -180,13 +180,13 @@ export const solutions: Solution[] = [
       { title: "Review season", body: "Write reviews from a year of goals and feedback, not from memory." },
     ],
     features: ["workflows", "attendance-leave", "performance", "recruitment-onboarding", "analytics", "engagement"],
-    seoTitle: "HR Tools for People Managers | AskMiraa",
+    seoTitle: "HR Tools for People Managers | Ask Miraa",
     seoDescription:
       "Approve leave and requests, see your team's week and track goals in one place. HR tools designed for people managers.",
   },
   {
     slug: "finance-payroll",
-    name: "AskMiraa for finance and payroll",
+    name: "Ask Miraa for finance and payroll",
     label: "Finance & payroll",
     short: "Close payroll with numbers you can defend.",
     icon: SpotCalculator,
@@ -234,13 +234,13 @@ export const solutions: Solution[] = [
       { title: "After", body: "ECR, ESI, PT and TDS challans; the journal posted to your books." },
     ],
     features: ["payroll", "attendance-leave", "expenses", "analytics", "access-control", "workflows"],
-    seoTitle: "Payroll Software for Finance Teams | AskMiraa",
+    seoTitle: "Payroll Software for Finance Teams | Ask Miraa",
     seoDescription:
       "Statutory payroll with PF, ESI, PT, LWF and TDS, bank files and exports to Tally and Zoho Books. Built for finance teams.",
   },
   {
     slug: "growing-businesses",
-    name: "AskMiraa for growing businesses",
+    name: "Ask Miraa for growing businesses",
     label: "Growing businesses",
     short: "Grow past spreadsheets without an HR systems project.",
     icon: SpotGrowth,
@@ -259,7 +259,7 @@ export const solutions: Solution[] = [
       {
         eyebrow: "Start fast",
         title: "Your existing sheet is the starting point",
-        body: "Import employees from Excel; AskMiraa checks every row and tells you exactly what to fix.",
+        body: "Import employees from Excel; Ask Miraa checks every row and tells you exactly what to fix.",
         points: ["Row-by-row checks", "Download of rows not added", "One person at a time with the joiner wizard"],
         feature: "employee-management",
         mockup: "import",
@@ -284,17 +284,17 @@ export const solutions: Solution[] = [
     month: [
       { title: "Day 1", body: "Your workspace and first admin are set up with you on the call." },
       { title: "Week 1", body: "Employees imported from Excel; leave and attendance policies set." },
-      { title: "First month-end", body: "Attendance locked and your first payroll run in AskMiraa." },
+      { title: "First month-end", body: "Attendance locked and your first payroll run in Ask Miraa." },
       { title: "Later", body: "Hiring, performance and culture switched on as the team grows." },
     ],
     features: ["employee-management", "payroll", "attendance-leave", "self-service", "recruitment-onboarding", "documents"],
-    seoTitle: "HRMS for Growing Businesses & SMEs | AskMiraa",
+    seoTitle: "HRMS for Growing Businesses & SMEs | Ask Miraa",
     seoDescription:
       "Start with the module that hurts most and add more as you grow. HRMS and payroll for growing Indian businesses without the complexity.",
   },
   {
     slug: "enterprise",
-    name: "AskMiraa for enterprises",
+    name: "Ask Miraa for enterprises",
     label: "Enterprise",
     short: "Multi-entity HR with the controls your auditors expect.",
     icon: SpotBuildings,
@@ -342,7 +342,7 @@ export const solutions: Solution[] = [
       { title: "Run", body: "API and webhooks feeding finance and IT systems as people change." },
     ],
     features: ["access-control", "employee-management", "payroll", "workflows", "analytics", "documents"],
-    seoTitle: "Enterprise HRMS with SSO & SCIM | AskMiraa",
+    seoTitle: "Enterprise HRMS with SSO & SCIM | Ask Miraa",
     seoDescription:
       "Enterprise HRMS with SSO, SCIM provisioning, IP allowlists, role-based access and a full audit log for large Indian organisations.",
   },

@@ -14,21 +14,13 @@ import { ResourcesFaq } from "@/components/sections/home/ResourcesFaq";
 import { SecurityGrid } from "@/components/sections/home/SecurityGrid";
 import { Showcase } from "@/components/sections/home/Showcase";
 import { TrustStrip } from "@/components/sections/home/TrustStrip";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { softwareApplicationJsonLd } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.title },
   alternates: { canonical: "/" },
-};
-
-const softwareJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: siteConfig.name,
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  url: siteConfig.url,
-  description: siteConfig.description,
 };
 
 export default function HomePage() {
@@ -48,7 +40,7 @@ export default function HomePage() {
       <SecurityGrid />
       <ResourcesFaq />
       <DemoSection />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
+      <JsonLd data={softwareApplicationJsonLd()} />
     </>
   );
 }

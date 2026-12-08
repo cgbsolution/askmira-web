@@ -1,31 +1,22 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import type { Faq } from "@/lib/content/types";
+import { faqPageJsonLd } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
-/** FAQ accordion, plus FAQPage structured data so search engines can read the answers. */
+/**
+ * FAQ accordion, plus FAQPage structured data. Every answer is in the page's
+ * HTML (FaqAccordion collapses it with CSS only), so the schema matches what
+ * the page shows.
+ */
 export function FaqList({ items, className, withSchema = true }: { items: Faq[]; className?: string; withSchema?: boolean }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
   return (
     <>
-      <Accordion type="single" collapsible className={cn("rounded-3xl border border-cream-200 bg-white px-5 sm:px-7", className)}>
-        {items.map((f, i) => (
-          <AccordionItem key={f.q} value={`faq-${i}`}>
-            <AccordionTrigger>{f.q}</AccordionTrigger>
-            <AccordionContent>{f.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-      {withSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      )}
+      <FaqAccordion
+        items={items}
+        className={cn("rounded-3xl border border-cream-200 bg-white px-5 sm:px-7", className)}
+      />
+      {withSchema && <JsonLd data={faqPageJsonLd(items)} />}
     </>
   );
 }

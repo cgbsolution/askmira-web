@@ -16,7 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 
 /*
- * Ask Miraa on a turning sunburst: a question, Miraa "typing", then the answer
+ * Ask Miraa AI on a turning sunburst: a question, Miraa "typing", then the answer
  * with the apps it drew on. It moves through a few example questions on its
  * own; picking a chip shows that one. The examples are things Miraa does today
  * (policy answers with the source, expense data, order win → hiring requests,

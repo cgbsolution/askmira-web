@@ -11,25 +11,14 @@ export type CustomerStory = {
   person: string;
   role: string;
   results: { value: string; label: string }[];
-  /** True for the layout example shown until real, approved stories exist. */
-  placeholder?: boolean;
 };
 
-/** A customer story card. Placeholders are labelled on the card itself. */
+/** A customer story card, for stories the customer has approved. */
 export function StoryCard({ story, className }: { story: CustomerStory; className?: string }) {
   return (
     <article
-      className={cn(
-        "relative flex h-full flex-col rounded-3xl border bg-white p-7 sm:p-9",
-        story.placeholder ? "border-dashed border-cream-400" : "border-cream-200",
-        className,
-      )}
+      className={cn("relative flex h-full flex-col rounded-3xl border border-cream-200 bg-white p-7 sm:p-9", className)}
     >
-      {story.placeholder && (
-        <Badge variant="warning" size="lg" className="absolute -top-3 left-7 font-semibold">
-          Example layout — not a real customer
-        </Badge>
-      )}
       <div className="flex flex-wrap items-center gap-2">
         <p className="font-display text-xl font-semibold text-ink-950">{story.company}</p>
         <Badge variant="muted">{story.industry}</Badge>

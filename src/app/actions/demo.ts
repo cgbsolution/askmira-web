@@ -12,7 +12,7 @@ const GENERIC_ERROR =
   "We couldn't send your request just now. Please try again in a minute — nothing you typed has been lost.";
 
 /**
- * Validates a demo request again on the server, then hands it to the AskMiraa
+ * Validates a demo request again on the server, then hands it to the Ask Miraa
  * API, which stores it for the platform team and emails them.
  *
  * The browser never talks to the API. When `PROXY_SHARED_SECRET` is set, the
@@ -34,7 +34,7 @@ export async function submitDemoRequest(input: unknown): Promise<DemoResult> {
   // A bot filled the hidden field. Say thank you and send nothing.
   if (data.website) return { ok: true };
 
-  // The live AskMiraa API unless the environment names another (local dev: .env.local).
+  // The live Ask Miraa API unless the environment names another (local dev: .env.local).
   const apiBase = (process.env.ASKMIRA_API_BASE || "https://hrms.epfassist.com").replace(/\/+$/, "");
 
   const requestHeaders = await headers();

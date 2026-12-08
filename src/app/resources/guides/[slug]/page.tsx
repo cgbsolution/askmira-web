@@ -11,6 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { guideBySlug, guides } from "@/lib/content/resources";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = guideBySlug(slug);
   if (!guide) return {};
-  return pageMetadata({ title: `${guide.title} · AskMiraa`, description: guide.summary, path: `/resources/guides/${slug}` });
+  return pageMetadata({ title: `${guide.title} · Ask Miraa`, description: guide.summary, path: `/resources/guides/${slug}` });
 }
 
 const anchor = (heading: string) =>
@@ -166,6 +168,7 @@ export default async function GuidePage({ params }: Props) {
 
       <CtaBand />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Resources", path: "/resources" }, { name: guide.title, path: `/resources/guides/${guide.slug}` }])} />
     </>
   );
 }
